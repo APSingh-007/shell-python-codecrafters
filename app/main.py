@@ -2,14 +2,29 @@ import sys
 
 
 def main():
+    # Available system builtin commands
+    SYSTEM_BUILTIN = ["echo", "exit"]
+
     # REPL implementation
     while True:
         sys.stdout.write("$ ")
-        command = input()
+
+        # Input Cleaning
+        inp = input()
+        first_space = inp.index(" ") if " " in inp else 0
+        command = inp[:first_space] if first_space else inp
+        arguments = inp[first_space + 1 :] if first_space else ""
+
+        # Commands Logic
         if command == "exit":
             break
-        elif command.startswith("echo "):
-            sys.stdout.write(f"{command[5:]}\n")
+        elif command == "echo":
+            sys.stdout.write(f"{arguments}\n")
+        elif command == "type":
+            if arguments in SYSTEM_BUILTIN:
+                sys.stdout.write(f"{arguments} is a shell builtin\n")
+            else:
+                sys.stdout.write(f"{arguments}: not found\n")
         else:
             sys.stdout.write(f"{command}: command not found\n")
 
