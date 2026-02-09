@@ -3,7 +3,7 @@ import sys
 
 def main():
     # Available system builtin commands
-    SYSTEM_BUILTIN = ["echo", "exit"]
+    SYSTEM_BUILTIN = ["echo", "exit", "type"]
 
     # REPL implementation
     while True:
