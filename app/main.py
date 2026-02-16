@@ -1,3 +1,4 @@
+import os
 import sys
 
 
@@ -21,10 +22,19 @@ def main():
         elif command == "echo":
             sys.stdout.write(f"{arguments}\n")
         elif command == "type":
+            path_variable = os.environ["PATH"].split(os.pathsep)
             if arguments in SYSTEM_BUILTIN:
                 sys.stdout.write(f"{arguments} is a shell builtin\n")
             else:
-                sys.stdout.write(f"{arguments}: not found\n")
+                for path in path_variable:
+                    command_path = f"{path}/{arguments}"
+                    exists = os.access(command_path, os.F_OK)
+                    is_excecutable = os.access(command_path, os.X_OK)
+                    if exists and is_excecutable:
+                        sys.stdout.write(f"{arguments} is {command_path}\n")
+                        break
+                else:
+                    sys.stdout.write(f"{arguments}: not found\n")
         else:
             sys.stdout.write(f"{command}: command not found\n")
 
