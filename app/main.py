@@ -3,6 +3,7 @@ import subprocess
 import sys
 
 
+# Check if a user entered command is excecutable or not
 def is_command_excecutable(arguments) -> str:
     path_variable = os.environ["PATH"].split(os.pathsep)
     for path in path_variable:
@@ -23,28 +24,33 @@ def main():
         sys.stdout.write("$ ")
 
         # Input Cleaning
-        inp = input()
-        first_space = inp.index(" ") if " " in inp else 0
-        command = inp[:first_space] if first_space else inp
-        arguments = inp[first_space + 1 :] if first_space else ""
+        inp = input().strip()
+        if not inp:
+            continue
+        parts = inp.split(maxsplit=1)
+        command = parts[0]
+        arguments = parts[1] if len(parts) > 1 else ""
 
         # Commands Logic
-        if is_command_excecutable(command):
-            if command == "rm":
-                print("Trying to delete my system?")
-                break
-            subprocess.run(inp, shell=True, check=True)
-        elif command == "exit":
-            break
+        if command == "exit":
+            sys.exit(0)
         elif command == "echo":
-            sys.stdout.write(f"{arguments}\n")
+            print(arguments)
         elif command == "type":
             if arguments in SYSTEM_BUILTIN:
                 sys.stdout.write(f"{arguments} is a shell builtin\n")
-            elif command_path := is_command_excecutable(arguments):
-                sys.stdout.write(f"{arguments} is {command_path}\n")
             else:
-                sys.stdout.write(f"{arguments}: not found\n")
+                command_path = is_command_excecutable(arguments)
+                sys.stdout.write(
+                    f"{arguments} is {command_path}\n"
+                    if command_path
+                    else f"{arguments}: not found\n"
+                )
+        elif is_command_excecutable(command):
+            if command == "rm" and "-rf" in arguments:
+                print("Trying to delete my system?")
+                continue
+            subprocess.run(inp, shell=True)
         else:
             sys.stdout.write(f"{command}: command not found\n")
 
