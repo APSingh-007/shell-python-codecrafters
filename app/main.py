@@ -1,4 +1,5 @@
 import os
+import pathlib
 import subprocess
 import sys
 
@@ -7,7 +8,7 @@ import sys
 def is_command_excecutable(arguments) -> str:
     path_variable = os.environ["PATH"].split(os.pathsep)
     for path in path_variable:
-        command_path = f"{path}/{arguments}"
+        command_path = f"{path}{os.sep}{arguments}"
         exists = os.access(command_path, os.F_OK)
         is_excecutable = os.access(command_path, os.X_OK)
         if exists and is_excecutable:
@@ -18,7 +19,7 @@ def is_command_excecutable(arguments) -> str:
 def main():
     # Available system builtin commands
     SYSTEM_BUILTIN = ["echo", "exit", "type", "pwd"]
-
+    working_dir = os.getcwd()
     # REPL implementation
     while True:
         sys.stdout.write("$ ")
@@ -37,7 +38,19 @@ def main():
         elif command == "echo":
             print(arguments)
         elif command == "pwd":
-            print(os.getcwd())
+            print(working_dir)
+        elif command == "cd":
+            # building full path
+            if not arguments.startswith(os.sep):
+                arguments = f"{working_dir}{os.sep}{arguments}"
+            path = pathlib.Path(arguments.rstrip(os.sep))
+            if path.is_dir():
+                working_dir = arguments
+            elif path.is_file():
+                sys.stdout.write(f"cd: '{arguments}' is not a directory")
+            else:
+                sys.stdout.write(f"cd: {arguments}: No such file or directory")
+
         elif command == "type":
             if arguments in SYSTEM_BUILTIN:
                 sys.stdout.write(f"{arguments} is a shell builtin\n")
