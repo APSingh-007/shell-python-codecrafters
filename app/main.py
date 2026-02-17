@@ -36,6 +36,8 @@ def main():
             sys.exit(0)
         elif command == "echo":
             print(arguments)
+        elif command == "pwd":
+            print(os.getcwd)
         elif command == "type":
             if arguments in SYSTEM_BUILTIN:
                 sys.stdout.write(f"{arguments} is a shell builtin\n")
