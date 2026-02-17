@@ -47,19 +47,19 @@ def main():
             if path.is_dir():
                 working_dir = arguments
             elif path.is_file():
-                sys.stdout.write(f"cd: '{arguments}' is not a directory")
+                print(f"cd: '{arguments}' is not a directory")
             else:
-                sys.stdout.write(f"cd: {arguments}: No such file or directory")
+                print(f"cd: {arguments}: No such file or directory")
 
         elif command == "type":
             if arguments in SYSTEM_BUILTIN:
-                sys.stdout.write(f"{arguments} is a shell builtin\n")
+                print(f"{arguments} is a shell builtin")
             else:
                 command_path = is_command_excecutable(arguments)
-                sys.stdout.write(
-                    f"{arguments} is {command_path}\n"
+                print(
+                    f"{arguments} is {command_path}"
                     if command_path
-                    else f"{arguments}: not found\n"
+                    else f"{arguments}: not found"
                 )
         elif is_command_excecutable(command):
             if command == "rm" and "-rf" in arguments:
@@ -67,7 +67,7 @@ def main():
                 continue
             subprocess.run(inp, shell=True)
         else:
-            sys.stdout.write(f"{command}: command not found\n")
+            print(f"{command}: command not found")
 
 
 if __name__ == "__main__":
