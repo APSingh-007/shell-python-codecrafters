@@ -17,7 +17,7 @@ def is_command_excecutable(arguments) -> str:
 
 def main():
     # Available system builtin commands
-    SYSTEM_BUILTIN = ["echo", "exit", "type"]
+    SYSTEM_BUILTIN = ["echo", "exit", "type", "pwd"]
 
     # REPL implementation
     while True:
@@ -37,7 +37,7 @@ def main():
         elif command == "echo":
             print(arguments)
         elif command == "pwd":
-            print(os.getcwd)
+            print(os.getcwd())
         elif command == "type":
             if arguments in SYSTEM_BUILTIN:
                 sys.stdout.write(f"{arguments} is a shell builtin\n")
