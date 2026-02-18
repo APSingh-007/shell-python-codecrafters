@@ -41,15 +41,15 @@ def main():
 
             # building full path
             # Might need some refactoring to work on windows
-            given_path = os.path.expanduser(arguments[1]).rstrip(os.sep)
+            given_path = os.path.expanduser(arguments[0]).rstrip(os.sep)
 
             # Checking if path exists
             if os.path.isdir(given_path):
                 os.chdir(given_path)
             elif os.path.isfile(given_path):
-                print(f"cd: '{arguments[1]}' is not a directory")
+                print(f"cd: '{arguments[0]}' is not a directory")
             else:
-                print(f"cd: {arguments[1]}: No such file or directory")
+                print(f"cd: {arguments[0]}: No such file or directory")
 
         elif command == "type":
             for i, arg in enumerate(arguments):
