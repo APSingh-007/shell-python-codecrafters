@@ -18,7 +18,7 @@ def is_command_excecutable(arguments) -> str:
 
 def main():
     # Available system builtin commands
-    SYSTEM_BUILTIN = ["echo", "exit", "type", "pwd"]
+    SYSTEM_BUILTIN = ["echo", "exit", "type", "pwd", "cd"]
     working_dir = os.getcwd()
     # REPL implementation
     while True:
@@ -41,8 +41,14 @@ def main():
             print(working_dir)
         elif command == "cd":
             # building full path
+            arguments = arguments.rstrip(os.sep)
             if not arguments.startswith(os.sep):
-                arguments = f"{working_dir}{os.sep}{arguments}"
+                if arguments.startswith(f"..{os.sep}"):
+                    dir_split = working_dir.rsplit(os.sep, maxsplit=1)
+                    dir_above_cwd = dir_split[0] if dir_split[0] else os.sep
+                    arguments = f"{dir_above_cwd}{os.sep}{arguments[3:]}"
+                else:
+                    arguments = f"{working_dir}{os.sep}{arguments.lstrip('./')}"
             path = pathlib.Path(arguments.rstrip(os.sep))
             if path.is_dir():
                 working_dir = arguments
