@@ -41,7 +41,8 @@ def main():
             print(working_dir)
         elif command == "cd":
             # building full path
-            arguments = arguments.rstrip(os.sep)
+            input_path = arguments
+            arguments = os.path.expanduser(arguments).rstrip(os.sep)
             if not arguments.startswith(os.sep):
                 dirs_in_args = arguments.split(os.sep)
                 arguments = working_dir
@@ -63,9 +64,9 @@ def main():
             if path.is_dir():
                 working_dir = arguments
             elif path.is_file():
-                print(f"cd: '{arguments}' is not a directory")
+                print(f"cd: '{input_path}' is not a directory")
             else:
-                print(f"cd: {arguments}: No such file or directory")
+                print(f"cd: {input_path}: No such file or directory")
 
         elif command == "type":
             if arguments in SYSTEM_BUILTIN:
