@@ -42,6 +42,8 @@ def main():
         elif command == "cd":
             # building full path
             input_path = arguments
+
+            # Might need some refactoring to work on windows
             arguments = os.path.expanduser(arguments).rstrip(os.sep)
             if not arguments.startswith(os.sep):
                 dirs_in_args = arguments.split(os.sep)
