@@ -14,6 +14,66 @@ def is_command_excecutable(argument) -> str:
     return ""
 
 
+# Clean Input (implement quoting support without shlex)
+def get_input_tokens(inp: str):
+    inp = inp.strip()
+    tokens = []
+    stack = []
+
+    backslash_detected = False
+    inside_single_quotes = False
+    inside_double_quotes = False
+
+    for i, char in enumerate(inp):
+        if backslash_detected:
+            backslash_detected = False
+            stack.append(char)
+            continue
+
+        if char == " ":
+            if inside_single_quotes or inside_double_quotes:
+                stack.append(char)
+            else:
+                if stack:
+                    tokens.append("".join(stack))
+                    stack.clear()
+
+        elif char == "\\":
+            if not inside_single_quotes or (
+                inside_double_quotes and inp[i + 1] in ('"', "\\")
+            ):
+                backslash_detected = True
+                continue
+            if inside_single_quotes or inside_double_quotes:
+                stack.append(char)
+
+        elif char == '"':
+            if inside_single_quotes:
+                stack.append(char)
+                continue
+            if inside_double_quotes:
+                inside_double_quotes = False
+            else:
+                inside_double_quotes = True
+
+        elif char == "'":
+            if inside_double_quotes:
+                stack.append(char)
+                continue
+            if inside_single_quotes:
+                inside_single_quotes = False
+            else:
+                inside_single_quotes = True
+
+        else:
+            stack.append(char)
+
+    else:
+        tokens.append("".join(stack))
+
+    return tokens
+
+
 def main():
     # Available system builtin commands
     SYSTEM_BUILTIN = ["echo", "exit", "type", "pwd", "cd"]
@@ -26,7 +86,8 @@ def main():
         inp = input().strip()
         if not inp:
             continue
-        command, *arguments = shlex.split(inp)
+        # command, *arguments = shlex.split(inp)
+        command, *arguments = get_input_tokens(inp)
 
         # Commands Logic
         if command == "exit":
